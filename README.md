@@ -1,47 +1,72 @@
 # Software Quality and Defect Analytics Dashboard
 
-End-to-end QA analytics and reporting solution built with **Excel**, **SQL**, **R**, **Tableau**, and **Power BI** to track test execution results, pass/fail rates, defect severity, resolution status, and sprint quality trends.
+![SQL](https://img.shields.io/badge/SQL-PostgreSQL%20%2F%20Standard-336791)
+![R](https://img.shields.io/badge/R-4.3.1-276DC3)
+![Excel](https://img.shields.io/badge/Excel-OpenXML%20Formulas-217346)
+![Tableau](https://img.shields.io/badge/Tableau-Workbook-E97627)
+![Power BI](https://img.shields.io/badge/Power%20BI-DAX%20%26%20PowerQuery-F2C811)
 
-## Key Results (Generated from `r/01_exploratory_analysis.R` & `r/02_quality_trends.R`)
-- **Test Cases:** 120 test cases across 6 modules (`68.33%` automation coverage)
-- **Test Executions:** 720 executions across 6 sprints (`79.72%` overall pass rate, improving at `+2.19` percentage points per sprint, $R^2 = 0.894$)
-- **Defects Analyzed:** 114 defects across severity levels (`Critical`, `High`, `Medium`, `Low`) and resolution statuses (`Open`, `In Progress`, `Reopened`, `Resolved`, `Closed`, `Deferred`)
-- **Mean Time to Resolve (MTTR):** `34.48 hours`
+An end-to-end **Software Quality & Defect Analytics** solution built with **Excel**, **SQL**, **R**, **Tableau**, and **Power BI**. It structures raw test execution and defect logs, performs data cleansing and reconciliation, runs statistical exploratory & trend analysis in R, and delivers executive dashboards for data-driven QA decisions.
 
-## Repository Structure
-```text
-├── data/
-│   ├── DATA_DICTIONARY.md
-│   ├── raw/                        # Raw test execution & defect CSVs (with anomalies for cleansing)
-│   └── processed/                  # Cleansed CSVs & sprint KPIs
-├── sql/
-│   ├── 01_schema_and_load.sql
-│   ├── 02_data_cleansing_reconciliation.sql
-│   └── 03_quality_metrics_views.sql
-├── excel/
-│   ├── build_workbook.ps1
-│   └── Software_Quality_Analytics.xlsx   # Multi-sheet workbook with COUNTIFS/AVERAGEIFS/IF formulas
-├── r/
-│   ├── 00_prepare_datasets.R
-│   ├── 01_exploratory_analysis.R
-│   └── 02_quality_trends.R
-├── outputs/
-│   ├── module_risk_scores.csv
-│   ├── summary_stats.csv
-│   └── plots/                      # Generated PNG charts
-├── tableau/
-│   └── Software_Quality_Defect_Dashboard.twb
-└── powerbi/
-    ├── DAX_Measures.dax
-    ├── PowerQuery_M_Transformations.pq
-    ├── README_PowerBI.md
-    └── Software_Quality_Dashboard.pbip
-```
+---
 
-## Reproducing the R & Excel Pipeline
+## Key Metrics & Analytical Findings
+
+Generated from [`r/01_exploratory_analysis.R`](r/01_exploratory_analysis.R) and [`r/02_quality_trends.R`](r/02_quality_trends.R):
+
+| Metric | Value |
+|---|---|
+| **Total Test Cases** | `120` across 6 modules (`Authentication`, `Catalog`, `Cart`, `Checkout`, `Payments`, `API_Gateway`) |
+| **Automation Coverage** | `68.33%` |
+| **Total Test Executions** | `720` across 6 sprints (`Sprint 1` – `Sprint 6`) |
+| **Overall Pass Rate** | `79.72%` |
+| **Sprint Pass Rate Trend** | `+2.19` percentage points per sprint ($R^2 = 0.894$) |
+| **Total Defects Logged** | `114` (`Critical`, `High`, `Medium`, `Low`) |
+| **Mean Time to Resolve (MTTR)** | `34.48 hours` |
+
+---
+
+## Pipeline & Tech Stack Breakdown
+
+1. **Structured Datasets (`data/raw/` & `data/processed/`):**
+   - Raw datasets include realistic QA anomalies (whitespace, inconsistent casing, 5 duplicate execution rows, and unlinked test failures) to demonstrate real-world cleansing and reconciliation.
+   - Schema and field definitions are documented in [`data/DATA_DICTIONARY.md`](data/DATA_DICTIONARY.md).
+2. **SQL Data Preparation, Cleansing & Views (`sql/`):**
+   - `01_schema_and_load.sql`: Relational schema for test cases, executions, and defects.
+   - `02_data_cleansing_reconciliation.sql`: Deduplication, `TRIM`/`INITCAP` normalization, and reconciliation queries detecting failed executions missing defect IDs or orphan defect references.
+   - `03_quality_metrics_views.sql`: Analytical views (`vw_sprint_quality_kpis`, `vw_module_defect_summary`) ready for BI consumption.
+3. **Excel Workbook (`excel/Software_Quality_Analytics.xlsx`):**
+   - Multi-sheet workbook (`KPI_Summary`, `Test_Executions`, `Defects`, `Reconciliation_Checks`) using dynamic Excel formulas (`COUNTIF`, `COUNTIFS`, `AVERAGEIF`, `SUM`, `IF`, `AND`, `ROUND`).
+4. **R Exploratory Analysis & Trend Modeling (`r/` & `outputs/`):**
+   - `00_prepare_datasets.R`: Generates raw and cleansed CSVs + sprint KPIs.
+   - `01_exploratory_analysis.R`: Computes module-level risk scores (`outputs/module_risk_scores.csv`) and plots severity & resolution status distributions.
+   - `02_quality_trends.R`: Fits a linear regression trend on sprint pass rates and generates MTTR boxplots by severity (`outputs/plots/*.png`).
+5. **Tableau & Power BI Dashboards (`tableau/` & `powerbi/`):**
+   - **Tableau:** [`tableau/Software_Quality_Defect_Dashboard.twb`](tableau/Software_Quality_Defect_Dashboard.twb) with calculated Pass Rate % and dashboard zones for Sprint Pass Rate, Severity Distribution, and Module MTTR.
+   - **Power BI:** [`powerbi/Software_Quality_Dashboard.pbip`](powerbi/Software_Quality_Dashboard.pbip), [`powerbi/DAX_Measures.dax`](powerbi/DAX_Measures.dax) (Pass Rate %, Automation Coverage %, Open Critical & High Defects, MTTR, UAT Escape Rate %), and [`powerbi/PowerQuery_M_Transformations.pq`](powerbi/PowerQuery_M_Transformations.pq).
+
+---
+
+## Visual Outputs (Generated by R)
+
+| Defect Severity Distribution | Resolution Status Breakdown |
+|---|---|
+| ![Severity](outputs/plots/01_defect_severity_distribution.png) | ![Resolution](outputs/plots/02_defect_resolution_status.png) |
+
+| Sprint Quality Trend | MTTR by Severity |
+|---|---|
+| ![Trend](outputs/plots/03_sprint_quality_trend.png) | ![MTTR](outputs/plots/04_mttr_by_severity.png) |
+
+---
+
+## Reproducing Locally
+
 ```powershell
+# 1. Run R data preparation, EDA, and quality trend scripts (Base R, zero external packages)
 Rscript r/00_prepare_datasets.R
 Rscript r/01_exploratory_analysis.R
 Rscript r/02_quality_trends.R
+
+# 2. Rebuild the Excel analytics workbook
 powershell -ExecutionPolicy Bypass -File excel/build_workbook.ps1
 ```
