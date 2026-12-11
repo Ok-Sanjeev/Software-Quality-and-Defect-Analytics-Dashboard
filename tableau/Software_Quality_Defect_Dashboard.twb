@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook source-build='2024.2.0' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+  </preferences>
+  <datasources>
+    <datasource caption='test_executions_clean' inline='true' name='federated.executions' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='test_executions_clean' name='textscan.executions'>
+            <connection class='textscan' directory='../data/processed' filename='test_executions_clean.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.executions' name='test_executions_clean.csv' table='[test_executions_clean#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name='execution_id' ordinal='0' />
+            <column datatype='string' name='sprint' ordinal='1' />
+            <column datatype='string' name='test_case_id' ordinal='2' />
+            <column datatype='string' name='module' ordinal='3' />
+            <column datatype='string' name='environment' ordinal='4' />
+            <column datatype='date' name='execution_date' ordinal='5' />
+            <column datatype='string' name='status' ordinal='6' />
+            <column datatype='real' name='duration_sec' ordinal='7' />
+            <column datatype='string' name='defect_id' ordinal='8' />
+          </columns>
+        </relation>
+      </connection>
+      <column caption='Pass Rate %' datatype='real' name='[Calculation_PassRate]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM(IIF([status] == &quot;Pass&quot;, 1, 0)) / COUNT([execution_id])' />
+      </column>
+    </datasource>
+    <datasource caption='defects_clean' inline='true' name='federated.defects' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='defects_clean' name='textscan.defects'>
+            <connection class='textscan' directory='../data/processed' filename='defects_clean.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.defects' name='defects_clean.csv' table='[defects_clean#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name='defect_id' ordinal='0' />
+            <column datatype='string' name='sprint_found' ordinal='1' />
+            <column datatype='string' name='module' ordinal='2' />
+            <column datatype='string' name='severity' ordinal='3' />
+            <column datatype='string' name='resolution_status' ordinal='4' />
+            <column datatype='date' name='reported_date' ordinal='5' />
+            <column datatype='date' name='resolved_date' ordinal='6' />
+            <column datatype='real' name='resolution_hours' ordinal='7' />
+            <column datatype='boolean' name='escaped_to_uat' ordinal='8' />
+          </columns>
+        </relation>
+      </connection>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Pass Rate by Sprint'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='test_executions_clean' name='federated.executions' />
+          </datasources>
+          <rows>[federated.executions].[sum:Calculation_PassRate:qk]</rows>
+          <cols>[federated.executions].[none:sprint:nk]</cols>
+        </view>
+      </table>
+    </worksheet>
+    <worksheet name='Defect Distribution by Severity'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='defects_clean' name='federated.defects' />
+          </datasources>
+          <rows>[federated.defects].[cnt:defect_id:qk]</rows>
+          <cols>[federated.defects].[none:severity:nk]</cols>
+        </view>
+      </table>
+    </worksheet>
+    <worksheet name='Module Quality &amp; MTTR'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='defects_clean' name='federated.defects' />
+          </datasources>
+          <rows>[federated.defects].[avg:resolution_hours:qk]</rows>
+          <cols>[federated.defects].[none:module:nk]</cols>
+        </view>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Software Quality &amp; Defect Analytics'>
+      <size maxheight='900' maxwidth='1400' minheight='700' minwidth='1000' />
+      <zones>
+        <zone h='50000' id='1' name='Pass Rate by Sprint' w='50000' x='0' y='0' />
+        <zone h='50000' id='2' name='Defect Distribution by Severity' w='50000' x='50000' y='0' />
+        <zone h='50000' id='3' name='Module Quality &amp; MTTR' w='100000' x='0' y='50000' />
+      </zones>
+    </dashboard>
+  </dashboards>
+</workbook>

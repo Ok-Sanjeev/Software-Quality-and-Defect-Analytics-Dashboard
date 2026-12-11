@@ -1,0 +1,51 @@
+// DAX Measures for Power BI Software Quality & Defect Analytics Dashboard
+
+Total Executions = COUNTROWS('test_executions_clean')
+
+Passed Executions =
+CALCULATE(
+    COUNTROWS('test_executions_clean'),
+    'test_executions_clean'[status] = "Pass"
+)
+
+Failed Executions =
+CALCULATE(
+    COUNTROWS('test_executions_clean'),
+    'test_executions_clean'[status] = "Fail"
+)
+
+Pass Rate % =
+DIVIDE([Passed Executions], [Total Executions], 0)
+
+Fail Rate % =
+DIVIDE([Failed Executions], [Total Executions], 0)
+
+Total Test Cases = COUNTROWS('test_cases_master')
+
+Automated Test Cases =
+CALCULATE(
+    COUNTROWS('test_cases_master'),
+    'test_cases_master'[automated] = TRUE()
+)
+
+Automation Coverage % =
+DIVIDE([Automated Test Cases], [Total Test Cases], 0)
+
+Total Defects = COUNTROWS('defects_clean')
+
+Open Critical & High Defects =
+CALCULATE(
+    COUNTROWS('defects_clean'),
+    'defects_clean'[severity] IN {"Critical", "High"},
+    'defects_clean'[resolution_status] IN {"Open", "In Progress", "Reopened"}
+)
+
+Mean Time to Resolve (MTTR Hrs) =
+AVERAGE('defects_clean'[resolution_hours])
+
+UAT Escape Rate % =
+DIVIDE(
+    CALCULATE(COUNTROWS('defects_clean'), 'defects_clean'[escaped_to_uat] = TRUE()),
+    [Total Defects],
+    0
+)

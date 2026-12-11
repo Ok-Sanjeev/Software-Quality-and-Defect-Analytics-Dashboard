@@ -1,0 +1,115 @@
+"defect_id","sprint_found","module","severity","resolution_status","reported_date","resolved_date","resolution_hours","escaped_to_uat"
+"DEF-001","Sprint 1","Authentication","Medium","Closed","2026-01-14","2026-01-16",35.7,FALSE
+"DEF-002","Sprint 1","Catalog","Medium","Closed","2026-01-10","2026-01-11",13.5,FALSE
+"DEF-003","Sprint 1","Catalog","critical ","Open","2026-01-07","",NA,FALSE
+"DEF-004","Sprint 1","Catalog","High","Resolved","2026-01-15","2026-01-17",29.6,FALSE
+"DEF-005","Sprint 1","Catalog","Low","Closed","2026-01-15","2026-01-18",64.6,FALSE
+"DEF-006","Sprint 1","Catalog","Medium","Open","2026-01-14","",NA,FALSE
+"DEF-007","Sprint 1","Catalog","Medium","closed","2026-01-08","",NA,TRUE
+"DEF-008","Sprint 1","Cart","Medium","Closed","2026-01-08","2026-01-10",26.5,FALSE
+"DEF-009","Sprint 1","Cart","Medium","Deferred","2026-01-08","",NA,FALSE
+"DEF-010","Sprint 1","Cart","High","In Progress","2026-01-05","",NA,FALSE
+"DEF-011","Sprint 1","Checkout","Medium","Open","2026-01-12","",NA,FALSE
+"DEF-012","Sprint 1","Checkout","Medium","Closed","2026-01-08","2026-01-10",32.7,FALSE
+"DEF-013","Sprint 1","Payments","Critical","Reopened","2026-01-07","",NA,FALSE
+"DEF-014","Sprint 1","Payments","HIGH","Closed","2026-01-14","2026-01-16",39.4,FALSE
+"DEF-015","Sprint 1","Payments","Critical","Closed","2026-01-13","2026-01-14",14.5,FALSE
+"DEF-016","Sprint 1","Payments","Low","Closed","2026-01-11","2026-01-12",22.7,FALSE
+"DEF-017","Sprint 1","Payments","Medium","Closed","2026-01-07","2026-01-10",61.2,TRUE
+"DEF-018","Sprint 1","API_Gateway","High","In Progress","2026-01-13","",NA,FALSE
+"DEF-019","Sprint 1","API_Gateway","Medium","Closed","2026-01-07","2026-01-10",58.2,FALSE
+"DEF-020","Sprint 1","API_Gateway","Medium","Closed","2026-01-14","2026-01-15",19,FALSE
+"DEF-021","Sprint 1","API_Gateway","Critical","Resolved","2026-01-14","2026-01-15",9.6,FALSE
+"DEF-022","Sprint 2","Authentication","Medium"," in progress ","2026-01-28","",NA,FALSE
+"DEF-023","Sprint 2","Authentication","Low","Closed","2026-01-19","2026-01-22",55,FALSE
+"DEF-024","Sprint 2","Authentication","High","Closed","2026-01-22","2026-01-23",14.1,FALSE
+"DEF-025","Sprint 2","Catalog","Medium","Resolved","2026-01-19","2026-01-22",55.5,TRUE
+"DEF-026","Sprint 2","Catalog","Medium","Closed","2026-01-20","2026-01-23",67.3,FALSE
+"DEF-027","Sprint 2","Catalog","High","Resolved","2026-01-21","2026-01-22",8.5,FALSE
+"DEF-028","Sprint 2","Cart","Low","In Progress","2026-01-27","",NA,FALSE
+"DEF-029","Sprint 2","Cart","Critical","Closed","2026-01-23","2026-01-24",9.1,FALSE
+"DEF-030","Sprint 2","Checkout","Low","Closed","2026-01-29","2026-02-01",50.9,FALSE
+"DEF-031","Sprint 2","Payments","Low","Resolved","2026-01-21","2026-01-23",28.5,FALSE
+"DEF-032","Sprint 2","Payments","High","In Progress","2026-01-19","",NA,FALSE
+"DEF-033","Sprint 2","Payments","Medium","Deferred","2026-01-26","",NA,FALSE
+"DEF-034","Sprint 2","Payments","Medium","Deferred","2026-01-21","",NA,FALSE
+"DEF-035","Sprint 2","Payments","High","Closed","2026-01-26","2026-01-28",26.4,FALSE
+"DEF-036","Sprint 2","API_Gateway","Medium","Reopened","2026-01-23","",NA,FALSE
+"DEF-037","Sprint 2","API_Gateway","Low","Closed","2026-01-26","2026-01-28",44.6,FALSE
+"DEF-038","Sprint 2","API_Gateway","Medium","Resolved","2026-01-24","2026-01-27",59.3,FALSE
+"DEF-039","Sprint 2","API_Gateway","Low","Open","2026-01-19","",NA,FALSE
+"DEF-040","Sprint 2","API_Gateway","High","Closed","2026-01-26","2026-01-27",8.6,FALSE
+"DEF-041","Sprint 3","Authentication","Low","Resolved","2026-02-03","2026-02-06",48.3,FALSE
+"DEF-042","Sprint 3","Authentication","Critical","Closed","2026-02-11","2026-02-12",8.2,FALSE
+"DEF-043","Sprint 3","Authentication","Medium","Deferred","2026-02-06","",NA,FALSE
+"DEF-044","Sprint 3","Authentication","Medium","Closed","2026-02-02","2026-02-04",42.6,FALSE
+"DEF-045","Sprint 3","Catalog","Low","Closed","2026-02-04","2026-02-07",56.1,FALSE
+"DEF-046","Sprint 3","Catalog","Medium","Closed","2026-02-06","2026-02-09",63.3,FALSE
+"DEF-047","Sprint 3","Catalog","Critical","Closed","2026-02-05","2026-02-06",10.7,TRUE
+"DEF-048","Sprint 3","Catalog","High","Closed","2026-02-07","2026-02-09",31.2,TRUE
+"DEF-049","Sprint 3","Cart","Medium","Open","2026-02-02","",NA,TRUE
+"DEF-050","Sprint 3","Cart","Medium","In Progress","2026-02-11","",NA,TRUE
+"DEF-051","Sprint 3","Cart","Medium","Deferred","2026-02-07","",NA,FALSE
+"DEF-052","Sprint 3","Cart","Medium","Deferred","2026-02-04","",NA,FALSE
+"DEF-053","Sprint 3","Cart","Critical","Closed","2026-02-11","2026-02-12",6.8,FALSE
+"DEF-054","Sprint 3","Checkout","Medium","Closed","2026-02-03","2026-02-05",27.5,FALSE
+"DEF-055","Sprint 3","Checkout","Critical","In Progress","2026-02-11","",NA,FALSE
+"DEF-056","Sprint 3","Checkout","Medium","Closed","2026-02-10","2026-02-12",40,FALSE
+"DEF-057","Sprint 3","Checkout","Critical","In Progress","2026-02-02","",NA,FALSE
+"DEF-058","Sprint 3","Payments","Medium","Closed","2026-02-02","2026-02-04",38.8,FALSE
+"DEF-059","Sprint 3","API_Gateway","Low","Resolved","2026-02-07","2026-02-10",71,FALSE
+"DEF-060","Sprint 3","API_Gateway","Low","In Progress","2026-02-02","",NA,FALSE
+"DEF-061","Sprint 3","API_Gateway","High","Resolved","2026-02-08","2026-02-10",34,FALSE
+"DEF-062","Sprint 4","Authentication","Low","Resolved","2026-02-19","2026-02-21",47.7,FALSE
+"DEF-063","Sprint 4","Authentication","High","Closed","2026-02-18","2026-02-19",8.2,FALSE
+"DEF-064","Sprint 4","Catalog","Medium","Closed","2026-02-22","2026-02-25",48.9,FALSE
+"DEF-065","Sprint 4","Cart","Critical","Closed","2026-02-16","2026-02-17",3.7,FALSE
+"DEF-066","Sprint 4","Cart","Medium","Closed","2026-02-18","2026-02-21",71.4,TRUE
+"DEF-067","Sprint 4","Cart","Medium","Closed","2026-02-16","2026-02-19",55.6,FALSE
+"DEF-068","Sprint 4","Checkout","Low","Resolved","2026-02-19","2026-02-22",51.7,TRUE
+"DEF-069","Sprint 4","Checkout","Critical","Reopened","2026-02-19","",NA,FALSE
+"DEF-070","Sprint 4","Checkout","Medium","Closed","2026-02-25","2026-02-28",50.5,TRUE
+"DEF-071","Sprint 4","Payments","High","Deferred","2026-02-17","",NA,FALSE
+"DEF-072","Sprint 4","Payments","Medium","Closed","2026-02-24","2026-02-27",54.2,FALSE
+"DEF-073","Sprint 4","Payments","Critical","Resolved","2026-02-25","2026-02-26",8.9,FALSE
+"DEF-074","Sprint 4","Payments","High","Closed","2026-02-17","2026-02-18",10.1,FALSE
+"DEF-075","Sprint 4","Payments","Medium","Open","2026-02-17","",NA,FALSE
+"DEF-076","Sprint 4","API_Gateway","Medium","Closed","2026-02-17","2026-02-20",61.9,FALSE
+"DEF-077","Sprint 4","API_Gateway","Critical","Closed","2026-02-20","2026-02-21",15.2,TRUE
+"DEF-078","Sprint 4","API_Gateway","Medium","Closed","2026-02-26","2026-03-01",49.9,FALSE
+"DEF-079","Sprint 5","Authentication","High","In Progress","2026-03-11","",NA,FALSE
+"DEF-080","Sprint 5","Authentication","Medium","Closed","2026-03-02","2026-03-04",28.2,FALSE
+"DEF-081","Sprint 5","Catalog","Medium","Closed","2026-03-03","2026-03-06",70.6,FALSE
+"DEF-082","Sprint 5","Catalog","High","Closed","2026-03-07","2026-03-09",34,FALSE
+"DEF-083","Sprint 5","Cart","Low","Resolved","2026-03-02","2026-03-03",14.2,FALSE
+"DEF-084","Sprint 5","Cart","Medium","Open","2026-03-11","",NA,FALSE
+"DEF-085","Sprint 5","Cart","Medium","Resolved","2026-03-05","2026-03-08",56.3,FALSE
+"DEF-086","Sprint 5","Checkout","Medium","Open","2026-03-11","",NA,FALSE
+"DEF-087","Sprint 5","Payments","High","Closed","2026-03-04","2026-03-05",23.7,TRUE
+"DEF-088","Sprint 5","Payments","Medium","Reopened","2026-03-03","",NA,FALSE
+"DEF-089","Sprint 5","Payments","Critical","In Progress","2026-03-12","",NA,FALSE
+"DEF-090","Sprint 6","Catalog","High","Resolved","2026-03-22","2026-03-23",7.9,TRUE
+"DEF-091","Sprint 6","Catalog","Medium","Open","2026-03-18","",NA,TRUE
+"DEF-092","Sprint 6","Cart","Critical","Closed","2026-03-21","2026-03-22",4.6,TRUE
+"DEF-093","Sprint 6","Cart","Medium","Closed","2026-03-19","2026-03-22",48.2,FALSE
+"DEF-094","Sprint 6","Cart","Medium","In Progress","2026-03-19","",NA,TRUE
+"DEF-095","Sprint 6","Checkout","High","Closed","2026-03-26","2026-03-28",28.9,FALSE
+"DEF-096","Sprint 6","Payments","High","Open","2026-03-23","",NA,FALSE
+"DEF-097","Sprint 5","API_Gateway","Critical","In Progress","2026-02-21","",NA,FALSE
+"DEF-098","Sprint 5","Payments","Medium","Reopened","2026-02-08","",NA,FALSE
+"DEF-099","Sprint 6","Payments","Low","Closed","2026-01-27","2026-01-29",32.1,FALSE
+"DEF-100","Sprint 5","Checkout","Medium","In Progress","2026-03-05","",NA,FALSE
+"DEF-101","Sprint 1","Checkout","Medium","Resolved","2026-01-27","2026-01-29",46.7,FALSE
+"DEF-102","Sprint 6","Catalog","Low","Deferred","2026-01-08","",NA,FALSE
+"DEF-103","Sprint 2","Authentication","High","Closed","2026-03-15","2026-03-16",23.9,FALSE
+"DEF-104","Sprint 1","Catalog","Medium","Resolved","2026-01-18","2026-01-20",25.7,FALSE
+"DEF-105","Sprint 2","Catalog","High","Closed","2026-03-06","2026-03-08",33.2,FALSE
+"DEF-106","Sprint 4","API_Gateway","Critical","Closed","2026-02-05","2026-02-06",7.7,FALSE
+"DEF-107","Sprint 5","Cart","High","Closed","2026-03-05","2026-03-07",24.9,FALSE
+"DEF-108","Sprint 3","Checkout","Medium","Closed","2026-03-11","2026-03-14",60.3,FALSE
+"DEF-109","Sprint 4","Cart","High","Closed","2026-03-23","2026-03-24",15.9,FALSE
+"DEF-110","Sprint 6","Catalog","Low","Reopened","2026-02-13","",NA,FALSE
+"DEF-111","Sprint 3","Checkout","Medium","Closed","2026-02-06","2026-02-09",64.4,FALSE
+"DEF-112","Sprint 3","Checkout","Low","In Progress","2026-02-23","",NA,FALSE
+"DEF-113","Sprint 6","Payments","High","Closed","2026-03-21","2026-03-22",16,TRUE
+"DEF-114","Sprint 4","Payments","Critical","Closed","2026-02-11","2026-02-12",13,FALSE
